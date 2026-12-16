@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#9a3412" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>OfenProfi 2026 – 2.000 Fachfragen (Kachel-, Pellet- &amp; RIKA-Öfen)</title>
+  <style>
+    :root {
+      --bg: #f5f5f4;
+      --surface: #ffffff;
+      --surface-alt: #fafaf9;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --primary: #c2410c;
+      --primary-dark: #9a3412;
+      --primary-soft: #ffedd5;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, #7c2d12, #c2410c);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(255,255,255,0.16);
+      display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 16px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; opacity: 0.88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .top-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn-top {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-top:active { transform: scale(0.97); }
+
+    main { padding: 14px 14px 90px; flex: 1; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+    .stat-val { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
+    .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    .progress-bar {
+      width: 100%; height: 9px; background: #e7e5e4;
+      border-radius: 999px; overflow: hidden; margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #ea580c, #16a34a);
+      width: 0%; transition: width 0.25s ease;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-dark { background: #292524; color: #fff; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-sm { padding: 8px 11px; font-size: 12px; border-radius: 9px; }
+    .btn-full { width: 100%; }
+
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .cat-card:active { border-color: var(--primary); }
+    .cat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .cat-icon {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: var(--primary-soft); color: var(--primary-dark);
+      display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
+    }
+    .cat-title { font-weight: 800; font-size: 15px; margin: 0 0 2px; }
+    .cat-sub { font-size: 12px; color: var(--muted); margin: 0; }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .pill-rika { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+    .pill-pts { background: #fee2e2; border-color: #fecaca; color: #991b1b; }
+
+    /* Filters & Search */
+    .filter-bar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .search-row { display: flex; gap: 8px; }
+    .input {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 14px; color: var(--text);
+    }
+    .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .chip {
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      cursor: pointer; white-space: nowrap;
+    }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Question Card */
+    .q-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+    }
+    .q-text { font-size: 16px; font-weight: 700; margin: 0 0 12px; line-height: 1.4; }
+    .q-hint { font-size: 12px; color: var(--muted); margin: -6px 0 12px; font-weight: 600; }
+
+    .svg-box {
+      background: #fafaf9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+      cursor: zoom-in;
+    }
+    .svg-box svg { width: 100%; max-height: 185px; height: auto; display: block; margin: 0 auto; }
+    .svg-cap { font-size: 11px; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+    .option-list { display: flex; flex-direction: column; gap: 9px; }
+    .option-item {
+      display: flex; align-items: flex-start; gap: 11px;
+      padding: 12px; border-radius: 12px;
+      border: 2px solid var(--border); background: var(--surface);
+      cursor: pointer; text-align: left; width: 100%;
+      font-size: 14px; color: var(--text);
+    }
+    .option-item.selected { border-color: var(--primary); background: #fff7ed; }
+    .option-item.correct { border-color: var(--success); background: var(--success-soft); }
+    .option-item.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .opt-box {
+      width: 22px; height: 22px; border-radius: 6px;
+      border: 2px solid #a8a29e; flex-shrink: 0; margin-top: 1px;
+      display: grid; place-items: center; font-weight: 800; font-size: 13px;
+      background: #fff;
+    }
+    .option-item.selected .opt-box { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .option-item.correct .opt-box { border-color: var(--success); background: var(--success); color: #fff; }
+    .option-item.wrong .opt-box { border-color: var(--danger); background: var(--danger); color: #fff; }
+
+    .feedback-box {
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      font-size: 13.5px; border: 1px solid var(--border);
+    }
+    .feedback-ok { background: var(--success-soft); border-color: #86efac; color: #14532d; }
+    .feedback-err { background: var(--danger-soft); border-color: #fca5a5; color: #7f1d1d; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 10px 14px; z-index: 25;
+    }
+    .bottom-inner {
+      max-width: 680px; margin: 0 auto;
+      display: flex; gap: 8px; align-items: center; justify-content: space-between;
+    }
+
+    /* Exam Grid */
+    .exam-dots {
+      display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-bottom: 12px;
+    }
+    .edot {
+      aspect-ratio: 1; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 11px; font-weight: 700;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .edot.answered { background: #fed7aa; border-color: #fb923c; }
+    .edot.active { outline: 2px solid var(--primary-dark); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 16px; max-width: 560px; width: 100%;
+      padding: 16px; max-height: 88vh; overflow-y: auto;
+    }
+    .modal-card svg { width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand" id="homeLink" style="cursor:pointer;">
+      <div class="brand-badge">🔥</div>
+      <div>
+        <div class="brand-title">OfenProfi 2026</div>
+        <div class="brand-sub">2.000 Fachfragen • Kachel-, Pellet- &amp; RIKA-Öfen</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-top" id="btnHome">Menü</button>
+      <button class="btn-top" id="btnExamTop">Prüfung</button>
+    </div>
+  </header>
+
+  <main id="appRoot">
+    <div class="card">Lade 2.000 Fachfragen …</div>
+  </main>
+
+  <div class="bottom-nav" id="bottomNav" style="display:none;"></div>
+</div>
+
+<div class="modal-backdrop" id="svgModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong id="modalTitle" style="font-size:14px;">Technische Zeichnung</strong>
+      <button class="btn btn-sm btn-outline" id="closeModal">Schließen ✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "ofenprofi_2026_v3_2000";
+
+  const CATEGORIES = [
+    {
+      id: "einbau",
+      title: "Einbau & Montage: Pellet- & Kachelöfen",
+      subtitle: "Rauchrohrführung (1,5 m / Bögen), RLU, Brandschutz & Speichermasse",
+      icon: "🛠️",
+      targetCount: 550
+    },
+    {
+      id: "rika",
+      title: "Verkauf & Beratung: RIKA Pellet- & Kombiöfen",
+      subtitle: "DOMO, COMO II, PARO, SUMO, LIVO, INDUO, RIKATRONIC, FIRENET & MULTIAIR",
+      icon: "🔥",
+      targetCount: 500
+    },
+    {
+      id: "technik",
+      title: "Ofentechnik & Bauarten",
+      subtitle: "Grund-, Warmluft-, Kamin-, Pellet- & Hydro-Öfen, Luftführung & Wirkungsgrad",
+      icon: "⚙️",
+      targetCount: 400
+    },
+    {
+      id: "beratung",
+      title: "Kundenberatung, Heizlast & Abschluss",
+      subtitle: "Bedarfsanalyse, Heizlast (W/m²), Einwandbehandlung & Übergabe",
+      icon: "🤝",
+      targetCount: 300
+    },
+    {
+      id: "normen",
+      title: "Normen, Schornstein & Sicherheit",
+      subtitle: "1. BImSchV Stufe 2, DIN EN 13384-1, 15544, 14785, TR OL & CO-Schutz",
+      icon: "📐",
+      targetCount: 250
+    }
+  ];
+
+  const SVGS = {
+    flue: {
+      title: "Rauchrohrführung Pelletofen (Richtwerte)",
+      svg: `<svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="344" height="159" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+        <rect x="30" y="75" width="68" height="80" rx="6" fill="#292524"/>
+        <rect x="44" y="92" width="40" height="32" rx="4" fill="#f97316"/>
+        <text x="64" y="167" font-size="10" text-anchor="middle" fill="#44403c" font-weight="bold">Pelletofen</text>
+        <path d="M98 112 L135 112 L135 46 L265 46" fill="none" stroke="#57534e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="265" y="18" width="42" height="137" fill="#d6d3d1" stroke="#78716c"/>
+        <rect x="278" y="18" width="16" height="137" fill="#fafaf9"/>
+        <text x="286" y="167" font-size="10" text-anchor="middle" fill="#44403c" font-weight="bold">Schornstein</text>
+        <line x1="135" y1="30" x2="265" y2="30" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="200" y="24" font-size="10" text-anchor="middle" fill="#b91c1c" font-weight="bold">Waagerecht max. ca. 1,5 m (mit Steigung)</text>
+        <circle cx="135" cy="112" r="11" fill="none" stroke="#2563eb" stroke-width="2"/>
+        <circle cx="135" cy="46" r="11" fill="none" stroke="#2563eb" stroke-width="2"/>
+        <text x="195" y="72" font-size="10" fill="#1d4ed8" font-weight="bold">Max. 2–3 Richtungsänderungen (90°)</text>
+      </svg>`
+    },
+    clearance: {
+      title: "Strahlungsbereich & Funkenschutzplatte",
+      svg: `<svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="344" height="159" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+        <rect x="25" y="22" width="18" height="130" fill="#991b1b"/>
+        <text x="18" y="88" font-size="9" fill="#7f1d1d" transform="rotate(-90 18 88)" text-anchor="middle" font-weight="bold">Brennbare Wand</text>
+        <rect x="75" y="45" width="72" height="84" rx="6" fill="#1c1917"/>
+        <rect x="139" y="60" width="8" height="54" fill="#fb923c"/>
+        <path d="M147 56 L275 30 L275 144 L147 118 Z" fill="rgba(239,68,68,0.16)" stroke="#dc2626" stroke-dasharray="4 3"/>
+        <text x="215" y="90" font-size="11" text-anchor="middle" fill="#b91c1c" font-weight="bold">Strahlungsbereich: ≥ 80 cm</text>
+        <line x1="43" y1="142" x2="75" y2="142" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="59" y="156" font-size="9" text-anchor="middle" fill="#1d4ed8" font-weight="bold">Typenschild!</text>
+        <rect x="147" y="122" width="58" height="12" fill="#cbd5e1" stroke="#475569"/>
+        <text x="182" y="156" font-size="9" text-anchor="middle" fill="#334155" font-weight="bold">Funkenschutz: 50 cm vorn / 30 cm seitl.</text>
+      </svg>`
+    },
+    grundofen: {
+      title: "Grundofen – Keramisches Zugsystem & Strahlungswärme",
+      svg: `<svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="344" height="159" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+        <rect x="35" y="26" width="230" height="125" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <rect x="52" y="84" width="66" height="52" rx="4" fill="#ea580c"/>
+        <text x="85" y="114" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">Feuerraum</text>
+        <path d="M85 84 L85 45 L155 45 L155 128 L215 128 L215 48 L295 48" fill="none" stroke="#78350f" stroke-width="11" stroke-linejoin="round"/>
+        <rect x="295" y="20" width="38" height="135" fill="#d6d3d1" stroke="#78716c"/>
+        <text x="150" y="164" font-size="10" text-anchor="middle" fill="#78350f" font-weight="bold">Schamotte-Speicherzüge → langanhaltende Strahlungswärme</text>
+      </svg>`
+    },
+    rika_comb: {
+      title: "RIKA Kombi- & Pelletofen – Leiser Betrieb & RIKATRONIC",
+      svg: `<svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="344" height="159" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+        <rect x="42" y="28" width="110" height="122" rx="8" fill="#1c1917"/>
+        <rect x="54" y="42" width="44" height="92" rx="4" fill="#44403c"/>
+        <text x="76" y="86" font-size="9" text-anchor="middle" fill="#fde68a" font-weight="bold">Pellet-Tank</text>
+        <rect x="104" y="54" width="38" height="68" rx="4" fill="#f97316"/>
+        <text x="123" y="92" font-size="9" text-anchor="middle" fill="#fff" font-weight="bold">Flamme</text>
+        <rect x="172" y="30" width="164" height="34" rx="6" fill="#fff" stroke="#16a34a"/>
+        <text x="254" y="51" font-size="10" text-anchor="middle" fill="#14532d" font-weight="bold">Kein Raumluftgebläse → flüsterleise</text>
+        <rect x="172" y="72" width="164" height="34" rx="6" fill="#fff" stroke="#16a34a"/>
+        <text x="254" y="93" font-size="10" text-anchor="middle" fill="#14532d" font-weight="bold">RIKATRONIC / Autom. Brennstofferkennung</text>
+        <rect x="172" y="114" width="164" height="34" rx="6" fill="#fff" stroke="#16a34a"/>
+        <text x="254" y="135" font-size="10" text-anchor="middle" fill="#14532d" font-weight="bold">RIKA FIRENET &amp; MULTIAIR optional</text>
+      </svg>`
+    },
+    pressure: {
+      title: "Unterdruck-Gefahr: Dunstabzug vs. raumluftabhängige Feuerstätte",
+      svg: `<svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="344" height="159" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+        <rect x="34" y="78" width="66" height="72" rx="6" fill="#292524"/>
+        <path d="M67 78 L67 24" stroke="#57534e" stroke-width="10"/>
+        <path d="M78 34 L78 72" stroke="#dc2626" stroke-width="3"/>
+        <text x="115" y="56" font-size="10" fill="#b91c1c" font-weight="bold">Abgasrückstrom (CO!)</text>
+        <path d="M235 30 L315 30 L295 55 L255 55 Z" fill="#475569"/>
+        <path d="M275 55 L275 18" stroke="#2563eb" stroke-width="4"/>
+        <text x="275" y="76" font-size="10" text-anchor="middle" fill="#1e40af" font-weight="bold">Abluft-Dunstabzug</text>
+        <rect x="165" y="110" width="160" height="34" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="245" y="131" font-size="10" text-anchor="middle" fill="#1e3a8a" font-weight="bold">Lösung: Fensterkontaktschalter / RLU</text>
+      </svg>`
+    }
+  };
+
+  /* Handgeschriebene Kernfragen mit Grafiken und Tiefenwissen */
+  const CORE_QUESTIONS = [
+    // EINBAU & MONTAGE
+    {
+      cat: "einbau", pts: 5, svg: "flue",
+      q: "Welche Grundsätze gelten beim Einbau der Rauchrohrführung eines Pelletofens zum Schornstein?",
+      opts: [
+        "Waagerechte Rauchrohrstrecken sollten möglichst kurz gehalten werden (Richtwert maximal ca. 1,5 m) und leicht ansteigend verlaufen.",
+        "Auf dem gesamten Verbindungsstück sollten möglichst nicht mehr als 2 bis 3 Richtungsänderungen (90°-Bögen) eingesetzt werden.",
+        "Reinigungsöffnungen in Bögen oder T-Stücken müssen für die regelmäßige Ruß- und Flugascheentfernung zugänglich bleiben.",
+        "Waagerechte Rauchrohrleitungen dürfen beliebig bis 6 m Länge ohne Steigung verlegt werden, da das Abgasgebläse jeden Widerstand überwindet."
+      ],
+      ans: [0, 1, 2],
+      exp: "Kurze waagerechte Abschnitte (Richtwert max. ca. 1,5 m) mit leichter Steigung, maximal 2–3 Richtungsänderungen und zugängliche Reinigungsöffnungen sichern den Förderdruck und verhindern Flugascheablagerungen."
+    },
+    {
+      cat: "einbau", pts: 5, svg: "clearance",
+      q: "Welche Brandschutz- und Aufstellregeln gelten für einen Kamin- oder Pelletofen auf einem brennbaren Fußboden (z. B. Parkett)?",
+      opts: [
+        "Vor der Feuerraumöffnung ist eine nichtbrennbare Funkenschutzplatte mit mindestens 50 cm Überstand nach vorn und 30 cm zu den Seiten erforderlich (sofern Herstellerunterlagen nichts Abweichendes vorgeben).",
+        "Im Strahlungsbereich vor der Sichtscheibe muss zu brennbaren Möbeln oder Vorhängen ein Mindestabstand von 80 cm eingehalten werden.",
+        "Die seitlichen und rückwärtigen Mindestabstände zu brennbaren Wänden richten sich verbindlich nach den Angaben auf dem Typenschild und in der Montageanleitung.",
+        "Auf Laminat darf komplett auf eine Bodenplatte verzichtet werden, sobald die Brennraumtür selbstschließend ausgeführt ist."
+      ],
+      ans: [0, 1, 2],
+      exp: "Funkenschutzplatte (50 cm vorn / 30 cm seitlich), 80 cm Strahlungsabstand vor der Scheibe sowie die Typenschild-Abstände sind zentrale Sicherheitsvorgaben der Feuerungsverordnung und TR OL."
+    },
+    {
+      cat: "einbau", pts: 5, svg: "pressure",
+      q: "Im Aufstellraum eines raumluftabhängigen Kachel- oder Pelletofens wird eine Abluft-Dunstabzugshaube betrieben. Welche Maßnahmen sind zulässig?",
+      opts: [
+        "Einbau eines zugelassenen Fensterkontaktschalters, der die Dunstabzugshaube nur bei gekipptem/geöffnetem Fenster freigibt.",
+        "Einsatz eines zugelassenen Unterdruck-Sicherheitsschalters (Luftdruckwächter), der bei gefährlichem Unterdruck (> 4 Pa) die Abluftanlage abschaltet.",
+        "Umrüstung auf Umluftbetrieb der Dunstabzugshaube ohne Abluftführung ins Freie.",
+        "Das Problem erledigt sich von selbst, da moderne Schornsteine immer stärker ziehen als ein Küchengebläse."
+      ],
+      ans: [0, 1, 2],
+      exp: "Abluftanlagen können im Aufstellraum einen gefährlichen Unterdruck erzeugen und Kohlenmonoxid aus der Feuerstätte ziehen. Fensterkontaktschalter, Unterdruckwächter oder Umluftbetrieb verhindern dies."
+    },
+    {
+      cat: "einbau", pts: 4, svg: "grundofen",
+      q: "Was ist beim Einbau eines schweren Grund- oder Speicherkachelofens auf einer Geschossdecke mit schwimmendem Estrich zwingend zu beachten?",
+      opts: [
+        "Vorab ist die statische Tragfähigkeit der Decke (Flächen- und Punktlast in kN/m²) zu prüfen.",
+        "Im Standbereich des Ofens wird der schwimmende Estrich samt Trittschalldämmung ausgespart und durch eine druckfeste Lastverteilungs- bzw. Dämmschicht ersetzt.",
+        "Schallbrücken zu angrenzenden Wänden und dem umliegenden schwimmenden Estrich müssen durch Randdämmstreifen vermieden werden.",
+        "Der Ofen wird direkt auf weiche Styropor-Trittschalldämmung gesetzt, damit er sich bei Wärmeausdehnung frei absenken kann."
+      ],
+      ans: [0, 1, 2],
+      exp: "Hohe Ofengewichte (oft 800–2.000 kg) würden weiche Trittschalldämmung zusammendrücken und zu Rissen führen. Daher werden Statikprüfung, Estrichaussparung und akustische Entkopplung kombiniert."
+    },
+    {
+      cat: "einbau", pts: 4,
+      q: "Welche Anforderungen gelten für die Durchführung eines einwandigen Rauchrohres durch eine Wand mit brennbaren Baustoffen?",
+      opts: [
+        "Es muss ein bauaufsichtlich zugelassenes Wandfutter bzw. eine geprüfte Brandschutzdurchführung (z. B. aus nichtbrennbarer Mineralwolle/Kalziumsilikat) verwendet werden.",
+        "Die auf dem Prüfzeugnis der Durchführung angegebenen Mindestabstände zu Holzständern und Dämmstoffen sind strikt einzuhalten.",
+        "Das Rauchrohr wird direkt mit normalem PU-Bauschaum in die Holzwand eingeschäumt.",
+        "Einwandige Rauchrohre dürfen ohne Schutzrohr durch Gipskarton-Holzständerwände geführt werden, wenn mindestens 2 cm Luftspalt bleiben."
+      ],
+      ans: [0, 1],
+      exp: "Durchführungen durch brennbare Bauteile erfordern bauaufsichtlich zugelassene Brandschutzsysteme (z. B. Strahlungsschutzrohre mit nichtbrennbarer Mineralfaser-Dämmung). Bauschaum ist brandgefährlich und unzulässig."
+    },
+    {
+      cat: "einbau", pts: 4,
+      q: "Worauf ist beim Anschluss der externen Verbrennungsluftleitung (raumluftunabhängiger Betrieb / RLU) bei einem Pelletofen besonders zu achten?",
+      opts: [
+        "Die Ansaugleitung sollte möglichst kurz, strömungsgünstig und mit ausreichendem Querschnitt verlegt werden.",
+        "Bei Führung durch kalte Kellerräume oder Erdreich muss die Leitung gegen Kondenswasserbildung gedämmt werden.",
+        "Am Außenwandgitter muss ein grobes Schutzgitter (nicht zu feinmaschig gegen Vereisung/Verstopfung) montiert sein.",
+        "Die Verbrennungsluft darf direkt aus einer geschlossenen PKW-Garage angesaugt werden."
+      ],
+      ans: [0, 1, 2],
+      exp: "Kurze Leitungswege verhindern Strömungsverluste, Dämmung schützt vor Tauwasser und ein geeignetes Schutzgitter hält Laub/Kleintiere fern. Garagen sind wegen Benzindämpfen streng verboten."
+    },
+
+    // RIKA VERKAUF & BERATUNG
+    {
+      cat: "rika", pts: 4, svg: "rika_comb",
+      q: "Welches Konstruktionsmerkmal zeichnet RIKA Pelletöfen (wie DOMO, COMO II oder LIVO) im Verkaufsgespräch gegenüber vielen Standard-Pelletöfen besonders aus?",
+      opts: [
+        "Sie verteilen die Wärme über natürliche Konvektion und Strahlungswärme ohne ein lautes Raumluft-Konvektionsgebläse und arbeiten dadurch besonders leise.",
+        "Durch den Verzicht auf ein Raumluftgebläse wird deutlich weniger Hausstaub im Wohnraum aufgewirbelt.",
+        "Die Pelletzufuhr erfolgt bei vielen RIKA Modellen über eine kontinuierlich laufende Förderschnecke statt eines lauten Takt-Motors.",
+        "RIKA Pelletöfen benötigen grundsätzlich keinen Schornsteinanschluss und leiten Abgase über einen Aktivkohlefilter ins Wohnzimmer."
+      ],
+      ans: [0, 1, 2],
+      exp: "Geräuscharmer Betrieb ohne Konvektionsgebläse, weniger Staubaufwirbelung und leise, kontinuierliche Pelletförderung sind zentrale Kaufargumente bei RIKA Pelletöfen."
+    },
+    {
+      cat: "rika", pts: 4,
+      q: "Ein Kunde möchte sowohl Scheitholz für das gemütliche Abendfeuer nutzen als auch tagsüber automatisch mit Pellets heizen. Welche RIKA Modellreihe passt ideal?",
+      opts: [
+        "Die RIKA Kombiöfen (z. B. RIKA PARO, INDUO oder ADUO), die Scheitholz- und Pelletbetrieb in einem Gerät vereinen.",
+        "Modelle mit automatischer Brennstofferkennung (wie INDUO / PARO), die selbstständig erkennen, ob Scheitholz aufgelegt wurde oder Pellets nachgeführt werden sollen.",
+        "Reine wasserführende Kamineinsätze ohne Pelletbehälter.",
+        "Ein reiner Speicher-Grundofen ohne Stromanschluss und ohne Pellettank."
+      ],
+      ans: [0, 1],
+      exp: "RIKA Kombiöfen (PARO, INDUO, ADUO) verbinden echtes Scheitholzfeuer mit vollautomatischem Pelletbetrieb inklusive automatischer Brennstofferkennung."
+    },
+    {
+      cat: "rika", pts: 3,
+      q: "Welchen konkreten Kundennutzen bietet das RIKA MULTIAIR-System bei Modellen wie DOMO, PARO oder SUMO?",
+      opts: [
+        "Über leise Verbindungsleitungen können bis zu zwei angrenzende Räume direkt mit warmer Konvektionsluft mitbeheizt werden.",
+        "Der Kunde kann häufig auf zusätzliche Heizkörper oder Fußbodenheizkreise in Flur oder Nachbarzimmer verzichten.",
+        "Es kühlt im Sommer den gesamten Dachstuhl über eine integrierte Wärmepumpe.",
+        "Es ersetzt die Verbrennungsluftleitung zum Schornstein."
+      ],
+      ans: [0, 1],
+      exp: "Mit RIKA MULTIAIR wird erwärmte Luft über Luftkanäle gezielt in bis zu zwei Nebenräume geleitet – ein starkes Verkaufsargument bei offenen oder angrenzenden Grundrissen."
+    },
+    {
+      cat: "rika", pts: 3,
+      q: "Welche Vorteile bieten RIKA FIRENET und RIKA VOICE im Beratungsgespräch für technikaffine Kunden?",
+      opts: [
+        "Über RIKA FIRENET lässt sich der Pelletofen per Smartphone, Tablet oder PC von unterwegs steuern und überwachen (Heizzeiten, Raumtemperatur, Status).",
+        "Mit RIKA VOICE ist eine komfortable Sprachsteuerung über gängige Sprachassistenten möglich.",
+        "Der Kunde kann den Ofen vor der Rückkehr aus dem Skiurlaub oder Büro rechtzeitig auf Wohlfühltemperatur bringen.",
+        "RIKA FIRENET füllt den Pellettank automatisch per WLAN aus dem Keller nach."
+      ],
+      ans: [0, 1, 2],
+      exp: "Fernsteuerung per App/Browser (RIKA FIRENET) und Sprachsteuerung (RIKA VOICE) erhöhen den Alltagskomfort und lassen sich im Verkaufsgespräch live demonstrieren."
+    },
+    {
+      cat: "rika", pts: 4,
+      q: "Was leistet die RIKATRONIC3- bzw. RIKATRONIC4-Steuerung bei RIKA Kamin- und Kombiöfen?",
+      opts: [
+        "Sie regelt die Verbrennungsluftzufuhr vollautomatisch in jeder Abbrandphase für maximalen Wirkungsgrad und niedrigste Emissionen.",
+        "Sie signalisiert dem Nutzer exakt den optimalen Zeitpunkt zum Nachlegen von Scheitholz (ECO-Modus / Nachlegeanzeige).",
+        "Bei RIKATRONIC4 ist zusätzlich eine vollautomatische Zündung des Scheitholzes per Knopfdruck oder Timer möglich.",
+        "Sie presst aus Holzasche im Aschekasten automatisch neue ENplus-Pellets."
+      ],
+      ans: [0, 1, 2],
+      exp: "RIKATRONIC optimiert die Luftklappen elektronisch, spart dadurch spürbar Brennholz, zeigt den idealen Nachlegezeitpunkt an und zündet (bei RIKATRONIC4) Scheitholz sogar automatisch."
+    },
+    {
+      cat: "rika", pts: 3,
+      q: "Ein Kunde wünscht einen besonders großen Pelletbehälter für lange Nachfüllintervalle sowie eine kompakte, flache Bauweise für den Flur. Welche RIKA Modelle empfehlen Sie gezielt?",
+      opts: [
+        "Für maximale Autonomie mit großem Pellettank (bis ca. 50 kg): z. B. RIKA DOMO oder RIKA SUMO.",
+        "Für platzsparende Aufstellung mit geringer Bautiefe (Slim-Line): z. B. RIKA LIVO oder RIKA INTERNO.",
+        "Für raumluftunabhängigen Einsatz im Niedrigenergiehaus: geprüfte RLU-Varianten von RIKA.",
+        "Für den reinen Kohlebetrieb: einen offenen Gussrost-Kamin."
+      ],
+      ans: [0, 1, 2],
+      exp: "RIKA bietet für jede Wohnsituation passende Baureihen: große Behälter (DOMO, SUMO), schlanke Bautiefen (LIVO) und RLU-zertifizierte Varianten für dichte Neubauten."
+    },
+
+    // OFENTECHNIK & BAUARTEN
+    {
+      cat: "technik", pts: 4, svg: "grundofen",
+      q: "Wodurch unterscheidet sich ein klassischer Grundofen (Speicherofen nach DIN EN 15544) technisch von einem Warmluft-Kachelofen?",
+      opts: [
+        "Der Grundofen besitzt keinen metallischen Heizeinsatz, sondern einen aus Schamotte gemauerten Feuerraum mit nachgeschalteten keramischen Rauchgaszügen.",
+        "Er gibt seine Wärme überwiegend als milde, langanhaltende Wärmestrahlung über die keramische Oberfläche ab (oft 8 bis 12 Stunden nach einem Abbrand).",
+        "Der Warmluft-Kachelofen erwärmt die Raumluft über einen metallischen Heizeinsatz und Konvektionsschächte deutlich schneller, speichert aber weniger lange.",
+        "Der Grundofen arbeitet ausschließlich mit elektrischen Heizstäben ohne Schornsteinanschluss."
+      ],
+      ans: [0, 1, 2],
+      exp: "Grundöfen speichern die Heizgaswärme in Schamottezügen und geben sie langsam als Strahlungswärme ab; Warmluftöfen liefern schnelle Konvektionswärme."
+    },
+    {
+      cat: "technik", pts: 4,
+      q: "Welche Aufgaben erfüllen Primär-, Sekundär- und Tertiärluft in einem modernen Holzfeuerraum?",
+      opts: [
+        "Primärluft unterstützt die Anheiz- und Glutphase von unten bzw. vorn am Brennstoff.",
+        "Sekundärluft wird vorgewärmt von oben zugeführt, verbrennt die aufsteigenden Holzgase sauber nach und hält als Scheibenspülung das Sichtglas klar.",
+        "Tertiärluft sorgt im hinteren/oberen Feuerraumbereich für die vollständige Nachverbrennung restlicher Kohlenmonoxid- und Rußpartikel.",
+        "Tertiärluft dient dazu, die Abgastemperatur im Schornstein auf unter 25 °C abzukühlen."
+      ],
+      ans: [0, 1, 2],
+      exp: "Die gestufte Luftführung (Primär-, Sekundär- und Tertiärluft) ermöglicht hohe Brennkammertemperaturen, saubere Nachverbrennung und eine freie Sichtscheibe."
+    },
+    {
+      cat: "technik", pts: 4,
+      q: "Was ist beim Einbau eines wasserführenden Pelletofens oder Kamineinsatzes (Hydro-Gerät) hydraulisch unverzichtbar?",
+      opts: [
+        "Eine thermische Ablaufsicherung (TAS) bzw. Sicherheitsgruppe mit Sicherheitsventil gegen Überdruck und Überhitzung.",
+        "Eine Rücklaufanhebung (z. B. auf ca. 55–60 °C), um Taupunktunterschreitung und Glanzruß/Korrosion am Wärmetauscher zu verhindern.",
+        "Ein ausreichend dimensionierter Pufferspeicher zur Aufnahme der überschüssigen Heizleistung.",
+        "Der direkte Anschluss an das Trinkwasser-Kaltwassernetz ohne Rückflussverhinderer und ohne Ausdehnungsgefäß."
+      ],
+      ans: [0, 1, 2],
+      exp: "Wasserführende Feuerstätten benötigen Sicherheitsarmaturen (TAS/Sicherheitsventil), Rücklaufanhebung gegen Kondensatkorrosion und einen Pufferspeicher."
+    },
+
+    // KUNDENBERATUNG & VERTRIEB
+    {
+      cat: "beratung", pts: 3,
+      q: "Welche Heizlast-Richtwerte (Nennwärmeleistung) sind bei der Bedarfsanalyse für einen Wohnraum von 45 m² realistisch?",
+      opts: [
+        "Im gut gedämmten Neubau (ca. 40–50 W/m²) genügen oft rund 2,5 bis 4 kW Nennwärmeleistung.",
+        "Im unsanierten Altbau (ca. 100–130 W/m²) werden für denselben Raum etwa 4,5 bis 6 kW benötigt.",
+        "Ein deutlich überdimensionierter Ofen (z. B. 11 kW im Neubau) führt dazu, dass der Kunde den Ofen drosselt und die Scheibe verrußt.",
+        "Man wählt grundsätzlich immer den leistungsstärksten Ofen im Katalog, weil man ihn mit geschlossener Luftklappe beliebig klein stellen kann."
+      ],
+      ans: [0, 1, 2],
+      exp: "Überdimensionierung ist einer der häufigsten Beratungsfehler: Wird ein zu starker Ofen gedrosselt betrieben, sinkt die Verbrennungstemperatur, Emissionen steigen und die Scheibe verrußt."
+    },
+    {
+      cat: "beratung", pts: 3,
+      q: "Ein Kunde sagt im Beratungsgespräch: „Ein Pelletofen ist mir bestimmt zu laut im Wohnzimmer.“ Wie reagieren Sie fachlich überzeugend?",
+      opts: [
+        "Sie erklären den Unterschied zwischen Geräten mit Raumluft-Konvektionsgebläse und gebläselosen Konvektions-/Strahlungs-Pelletöfen (z. B. von RIKA).",
+        "Sie führen im Studio einen angeschlossenen Pelletofen im laufenden Betrieb vor, damit der Kunde die tatsächliche Geräuschkulisse selbst hört.",
+        "Sie weisen auf die Bedeutung hochwertiger ENplus-A1-Pellets hin, da überlange Pellets beim Brechen in der Schnecke Knackgeräusche verursachen können.",
+        "Sie raten dem Kunden, während des Ofenbetriebs einfach den Fernseher lauter zu stellen."
+      ],
+      ans: [0, 1, 2],
+      exp: "Der Vergleich gebläseloser Technik, eine Live-Vorführung in der Ausstellung und der Hinweis auf ENplus-A1-Pelletqualität entkräften den Lautstärke-Einwand sachlich und glaubwürdig."
+    },
+
+    // NORMEN, SCHORNSTEIN & SICHERHEIT
+    {
+      cat: "normen", pts: 5,
+      q: "Welche Grenzwerte schreibt die 1. BImSchV (Stufe 2) für neu errichtete Einzelraumfeuerungsanlagen (Kamin- und Pelletöfen) vor?",
+      opts: [
+        "Für scheitholzbetriebene Kaminöfen gilt ein Staub-Grenzwert von maximal 0,04 g/m³ (40 mg/m³) und ein CO-Grenzwert von maximal 1,25 g/m³.",
+        "Für Pelletöfen ohne Wassertasche gilt ein Staub-Grenzwert von maximal 0,03 g/m³ (30 mg/m³) und ein CO-Grenzwert von maximal 0,25 g/m³.",
+        "Die Einhaltung der Grenzwerte wird durch die Herstellerbescheinigung bzw. Typprüfung nachgewiesen und vor Abnahme dem Schornsteinfeger vorgelegt.",
+        "Die 1. BImSchV gilt nur für Industriekessel über 1.000 kW und betrifft Wohnraumöfen nicht."
+      ],
+      ans: [0, 1, 2],
+      exp: "Die 1. BImSchV Stufe 2 legt verbindliche Emissions- und Mindestwirkungsgradwerte für Einzelraumfeuerungsanlagen fest, die der Schornsteinfeger vor Inbetriebnahme prüft."
+    },
+    {
+      cat: "normen", pts: 5,
+      q: "Warum muss vor der Montage eines Kamin- oder Pelletofens immer eine Schornsteinberechnung nach DIN EN 13384-1 (bzw. Prüfung durch den Bezirksschornsteinfeger) erfolgen?",
+      opts: [
+        "Um sicherzustellen, dass der vorhandene Schornsteinquerschnitt und die wirksame Höhe den erforderlichen Mindestförderdruck (Zug) aufbauen.",
+        "Um einer Versottung des Schornsteins durch zu niedrige Abgastemperaturen (besonders bei hocheffizienten Pelletöfen) vorzubeugen.",
+        "Um bei Mehrfachbelegung zu prüfen, ob die Druck- und Temperaturbedingungen für alle angeschlossenen Feuerstätten passen.",
+        "Weil nur durch die Berechnung die Farbe des Rauchrohres gesetzlich festgelegt werden darf."
+      ],
+      ans: [0, 1, 2],
+      exp: "Die Berechnung nach DIN EN 13384-1 prüft Förderdruck (Zug) und Taupunkt (Versottungsschutz) – gerade bei modernen Pelletöfen mit niedrigen Abgastemperaturen oft entscheidend für eine Sanierung."
+    }
+  ];
+
+  /* Parametrisierte Fachwissen-Generatoren für exakt 2.000 Fragen */
+  const RIKA_MODELS = [
+    { name: "RIKA DOMO", type: "Pelletofen mit großem Pelletbehälter (bis ca. 50 kg)", feature: "besonders lange Nachfüllintervalle, optional RIKA MULTIAIR und RIKA FIRENET" },
+    { name: "RIKA COMO II", type: "zeitloser Pelletofen mit Verkleidungsvarianten (Speckstein, Keramik, Thermostein)", feature: "natürliche Wärmeverteilung ohne Raumluftgebläse und leise Schneckenförderung" },
+    { name: "RIKA LIVO", type: "kompakter Pelletofen mit geringer Bautiefe", feature: "platzsparende Aufstellung in schmalen Wohnbereichen oder Fluren, RLU-fähig" },
+    { name: "RIKA SUMO", type: "markanter Pelletofen mit hohem Wärmespeichervermögen und großem Tank", feature: "hohe Heizleistung, optionales MULTIAIR-System für Nebenräume und raumluftunabhängiger Betrieb" },
+    { name: "RIKA PARO", type: "Kombi-Ofen für Scheitholz und Pellets", feature: "automatische Brennstofferkennung, flüsterleiser Betrieb ohne Konvektionsgebläse und optionale MULTIAIR-Funktion" },
+    { name: "RIKA INDUO", type: "vollautomatischer Kombi-Ofen für Scheitholz und Pellets", feature: "automatische Brennstofferkennung und RIKATRONIC-Luftregelung für sauberen Abbrand" },
+    { name: "RIKA ADUO", type: "kompakter Kombi-Ofen für Scheitholz und Pellets", feature: "Kombination aus klassischem Scheitholzfeuer und programmierbarem Pelletbetrieb" },
+    { name: "RIKA SONO", type: "Pelletofen mit selbstreinigendem Kipprost", feature: "minimierter Reinigungsaufwand im Alltag und besonders ruhiger Lauf" },
+    { name: "RIKA FILO", type: "moderner Pelletofen mit großer Sichtscheibe und verdecktem Bediendisplay", feature: "ruhiges Flammenbild ohne Raumluftgebläse und optionale Steuerung über RIKA FIRENET" },
+    { name: "RIKA CORSO", type: "runder Design-Pelletofen", feature: "harmonische Rundbauform für freie oder ecknahe Platzierung ohne Konvektionsgebläse" },
+    { name: "RIKA NEX", type: "Kaminofen mit RIKATRONIC4", feature: "automatische Scheitholzzündung und elektronische Luftregelung für maximale Effizienz" },
+    { name: "RIKA IMPERA", type: "Speicher-Kaminofen mit hoher Speichermasse und RIKATRONIC3", feature: "langanhaltende Strahlungswärme kombiniert mit elektronischer Abbrandsteuerung" }
+  ];
+
+  const EINBAU_SCENARIOS = [
+    {
+      topic: "Waagerechte Rauchrohrlänge bei Pelletöfen",
+      fact: "Waagerechte Rauchrohrabschnitte sollten beim Pelletofen möglichst kurz (Richtwert max. ca. 1,5 m) und leicht ansteigend (ca. 3–5°) montiert werden.",
+      why: "Zu lange waagerechte Strecken erhöhen den Strömungswiderstand und begünstigen Flugascheablagerungen.",
+      wrong1: "Waagerechte Rauchrohre müssen mit mindestens 10 % Gefälle zum Ofen hin verlegt werden, damit Ruß zurückläuft.",
+      wrong2: "Bis zu 5 Meter waagerechte Rohrleitung ohne Steigung sind bei jedem Pelletofen zulässig.",
+      pts: 5, svg: "flue"
+    },
+    {
+      topic: "Anzahl der Richtungsänderungen (Bögen) im Rauchrohr",
+      fact: "Auf dem Verbindungsstück zum Schornstein sollten möglichst maximal 2 bis 3 Richtungsänderungen (90°-Bögen bzw. T-Stück) eingesetzt werden.",
+      why: "Jeder 90°-Bogen verursacht erheblichen Druckverlust und erschwert die Reinigung.",
+      wrong1: "Beliebig viele 90°-Bögen sind zulässig, solange sie mit Aluminium-Klebeband umwickelt werden.",
+      wrong2: "Bögen mit Reinigungsdeckel sind verboten, weil dort Falschluft angesaugt werden könnte.",
+      pts: 4, svg: "flue"
+    },
+    {
+      topic: "Dichtungen bei Überdruck-Rauchrohren von Pelletöfen",
+      fact: "Da das Abgasgebläse eines Pelletofens im Verbindungsstück zeitweise leichten Überdruck erzeugen kann, müssen Rauchrohre mit zugelassenen Silikon-Lippendichtungen abgedichtet sein.",
+      why: "Ohne passende Dichtung könnten Rauchgase und Kohlenmonoxid aus den Steckmuffen in den Wohnraum austreten.",
+      wrong1: "Pelletofen-Rauchrohre dürfen niemals Dichtungen besitzen, damit sich das Metall frei ausdehnen kann.",
+      wrong2: "Normaler Sanitär-Essigsilikon aus dem Baumarkt reicht zur Abdichtung von Rauchrohrmuffen aus.",
+      pts: 5, svg: "flue"
+    },
+    {
+      topic: "Abstand des einwandigen Rauchrohres zu brennbaren Bauteilen",
+      fact: "Einwandige Verbindungsstücke ohne Strahlungsschutz benötigen in der Regel mindestens 40 cm Abstand zu brennbaren Bauteilen (sofern Herstellerunterlagen nichts anderes ausweisen).",
+      why: "Die hohe Oberflächentemperatur des ungedämmten Stahlrohres kann angrenzendes Holz oder Tapeten entzünden.",
+      wrong1: "Ein Abstand von 2 cm zu einer Holzvertäfelung ist bei einwandigen Rauchrohren immer ausreichend.",
+      wrong2: "Sobald das Rauchrohr schwarz lackiert ist, entfällt der Brandschutzabstand komplett.",
+      pts: 5, svg: "clearance"
+    },
+    {
+      topic: "Einsatz von Strahlungsschutzrohren am Verbindungsstück",
+      fact: "Durch ein geprüftes Strahlungsschutzrohr (oder doppelwandiges Verbindungsstück) lässt sich der erforderliche Abstand zu brennbaren Wänden gemäß Prüfzeugnis deutlich reduzieren (oft auf 10–20 cm).",
+      why: "Der belüftete Luftspalt bzw. die Dämmschicht senkt die Außentemperatur des Rohres erheblich.",
+      wrong1: "Ein Strahlungsschutzrohr erhöht die Abgastemperatur im Wohnzimmer um 150 °C.",
+      wrong2: "Mit Strahlungsschutzrohr darf das Rauchrohr direkt auf Holzbalken aufliegen.",
+      pts: 4, svg: "clearance"
+    },
+    {
+      topic: "Kondensat- und Aschesack am T-Stück des Pelletofens",
+      fact: "Beim senkrechten Aufstieg direkt hinter dem Pelletofen wird ein T-Stück mit abnehmbarem Reinigungsdeckel (Revisionskappe) montiert.",
+      why: "Über den unteren Deckel lassen sich Flugasche und eventuelles Kondensat schnell und sauber entfernen, ohne das Rohr zu demontieren.",
+      wrong1: "Das T-Stück wird nach unten offen gelassen, damit die Asche direkt auf den Boden fällt.",
+      wrong2: "Ein T-Stück darf nur bei offenen Kaminen, niemals bei Pelletöfen verwendet werden.",
+      pts: 3, svg: "flue"
+    },
+    {
+      topic: "Verlegung einer externen Verbrennungsluftleitung durch kalte Räume",
+      fact: "Wird die Verbrennungsluftleitung durch unbeheizte Kellerräume geführt, muss sie dampfdiffusionsdicht wärmegedämmt werden.",
+      why: "Kalte Außenluft im Rohr kühlt die Rohroberfläche unter den Taupunkt der warmen Kellerluft ab, wodurch Schwitzwasser abtropft.",
+      wrong1: "Kalte Luftrohre werden niemals gedämmt, damit die Luft im Keller noch weiter abkühlt.",
+      wrong2: "Schwitzwasser am Luftrohr ist ein Zeichen für einen defekten Schornsteinzug.",
+      pts: 4
+    },
+    {
+      topic: "Drosselklappe im Verbindungsstück bei Pelletöfen",
+      fact: "In das Abgasrohr eines Pelletofens darf keine manuell verschließbare Absperr- oder Drosselklappe eingebaut werden.",
+      why: "Der Pelletofen regelt seinen Luftdurchsatz elektronisch über das Saugzuggebläse; eine geschlossene Klappe würde zu gefährlichem Abgasrückstau führen.",
+      wrong1: "Jeder Pelletofen benötigt eine manuelle Drosselklappe im Rauchrohr zum nächtlichen Absperren.",
+      wrong2: "Die Drosselklappe wird bei Pelletöfen genutzt, um die Pelletförderschnecke abzubremsen.",
+      pts: 5
+    },
+    {
+      topic: "Mörtel- und Kleberauswahl beim Aufbau eines Kachelofens",
+      fact: "Beim Setzen von Schamotte-Feuerräumen und keramischen Zügen sind aufeinander abgestimmte keramische bzw. hydraulisch-keramische Schamottemörtel (gemäß TR OL) zu verwenden.",
+      why: "Nur geeignete Schamottemörtel halten den thermischen Spannungen bis über 1.000 °C im Feuerraum dauerhaft stand.",
+      wrong1: "Für den Feuerraum wird normaler Zementestrich oder Gipsputz verwendet.",
+      wrong2: "Schamottesteine werden im Feuerraum trocken aufeinandergelegt und außen mit Acryl verfugt.",
+      pts: 4, svg: "grundofen"
+    },
+    {
+      topic: "Dehnfugen zwischen keramischer Ofenhülle und metallischem Heizeinsatz",
+      fact: "Zwischen einem metallischen Heizeinsatz und der ummauerten Kachel- oder Putzhülle muss eine ausreichende Dehnungsfuge eingehalten werden.",
+      why: "Stahl und Guss dehnen sich beim Aufheizen deutlich stärker aus als Keramik oder Putz; ohne Luftspalt reißt die Ofenhülle.",
+      wrong1: "Der Heizeinsatz wird bündig ohne Spalt fest in die Kacheln eingemauert.",
+      wrong2: "Dehnfugen werden mit normalem Styropor ausgefüllt, das beim ersten Anheizen wegschmilzt.",
+      pts: 4, svg: "grundofen"
+    },
+    {
+      topic: "Hinterlüftung von Kachelofen-Anbauwänden (Vormauerung)",
+      fact: "Grenzt ein Kachel- oder Heizkamin an eine Wand aus brennbaren Baustoffen, ist eine Vormauerung (z. B. aus Kalziumsilikat oder Porenbeton) plus hinterlüfteter Luftspalt gemäß TR OL erforderlich.",
+      why: "Die Dämmung und Hinterlüftung verhindern zuverlässig einen Wärmestau an der brennbaren Tragwand.",
+      wrong1: "Eine einfache Tapete aus Glasfaser ersetzt jede Vormauerung vor einer Holzwand.",
+      wrong2: "Hinterlüftungsöffnungen müssen oben und unten luftdicht zugespachtelt werden.",
+      pts: 5, svg: "clearance"
+    },
+    {
+      topic: "Luftquerschnitte bei Warmluft-Kachelöfen (Zu- und Umluftgitter)",
+      fact: "Die freien Strömungsquerschnitte für Umlufteintritt (unten) und Warmluftaustritt (oben) müssen nach Herstellervorgabe und TR OL dimensioniert sein und dürfen nicht zugestellt werden.",
+      why: "Zu kleine Gitterquerschnitte führen zu Wärmestau im Ofenmantel und zur Überhitzung der Bauteile.",
+      wrong1: "Warmluftgitter dienen nur der Optik und können im Winter mit Handtüchern abgedeckt werden.",
+      wrong2: "Je kleiner die Luftgitter sind, desto höher wird die Gesamtleistung des Ofens.",
+      pts: 4
+    }
+  ];
+
+  const TECHNIK_SCENARIOS = [
+    {
+      topic: "ENplus A1 Pelletqualität",
+      fact: "Pellets der Klasse ENplus A1 bieten einen hohen Heizwert (≥ 4,6 kWh/kg), niedrigen Aschegehalt (≤ 0,7 %) und geringe Feinanteile.",
+      why: "Minderwertige Pellets mit hohem Feinanteil oder Rindenanteil führen zu Verschlackung in der Brennschale und Störungen der Schnecke.",
+      wrong1: "Pellets der Klasse ENplus A1 bestehen zu 50 % aus Braunkohle und Kunststoffbindemitteln.",
+      wrong2: "Hoher Staub- und Feinanteil im Pellettank verbessert die Zündgeschwindigkeit deutlich.",
+      pts: 3
+    },
+    {
+      topic: "Nennwärmeleistung vs. Teillastbetrieb beim Pelletofen",
+      fact: "Moderne Pelletöfen modulieren ihre Leistung stufenlos zwischen Teillast (z. B. 2,5 kW) und Nennwärmeleistung (z. B. 8 kW) anhand der eingestellten Raumtemperatur.",
+      why: "Durch die Modulation läuft der Ofen gleichmäßig durch, statt ständig neu zu zünden (spart Zündstrom und schont den Glühzünder).",
+      wrong1: "Ein Pelletofen kann immer nur auf 100 % Volllast laufen oder komplett ausgeschaltet sein.",
+      wrong2: "Im Teillastbetrieb schaltet sich der Schornsteinzug automatisch ab.",
+      pts: 3
+    },
+    {
+      topic: "Wirkungsgrad moderner Pellet- und Kaminöfen",
+      fact: "Moderne Pelletöfen erreichen Wirkungsgrade von über 90 %, moderne Kaminöfen liegen typischerweise bei ca. 80–85 %.",
+      why: "Ein hoher Wirkungsgrad bedeutet geringe Abgasverluste und deutlich niedrigeren Brennstoffverbrauch bei gleicher Raumwärme.",
+      wrong1: "Je höher die Abgastemperatur am Schornsteineintritt (z. B. 450 °C), desto höher ist der Wirkungsgrad.",
+      wrong2: "Offene Kamine erreichen einen höheren Wirkungsgrad (95 %) als geschlossene Pelletöfen.",
+      pts: 3
+    },
+    {
+      topic: "Strahlungswärme vs. Konvektionswärme",
+      fact: "Strahlungswärme erwärmt direkt feste Körper, Wände und Menschen im Raum ohne starke Luftbewegung, während Konvektionswärme die Raumluft zirkulieren lässt.",
+      why: "Strahlungswärme wird von Allergikern und im Wohnbereich oft als besonders behaglich empfunden, weil kaum Staub aufgewirbelt wird.",
+      wrong1: "Strahlungswärme entsteht nur bei Öfen mit einem 500-Watt-Raumluftventilator.",
+      wrong2: "Konvektionswärme kann sich ausschließlich im luftleeren Vakuum ausbreiten.",
+      pts: 3, svg: "grundofen"
+    },
+    {
+      topic: "Bedeutung der Holzfeuchte bei Scheitholzöfen",
+      fact: "Scheitholz muss lufttrocken sein und eine Restfeuchte unter 20 % (ideal 15–18 %) aufweisen.",
+      why: "Feuchtes Holz verbraucht viel Energie zur Wasserverdampfung, senkt die Brennkammertemperatur und führt zu Ruß, Glanzruß und hohen Emissionen.",
+      wrong1: "Frisch geschlagenes Holz mit 45 % Feuchte brennt länger und gibt doppelt so viel Wärme ab.",
+      wrong2: "Die Holzfeuchte hat keinerlei Einfluss auf Scheibenverrußung oder Feinstaubwerte.",
+      pts: 4
+    },
+    {
+      topic: "Speichersteine (Speckstein, Thermostein, Schamotte)",
+      fact: "Speichersteine nehmen während des Abbrands Wärme auf und geben sie noch Stunden nach dem Erlöschen der Flamme gleichmäßig an den Raum ab.",
+      why: "Dadurch werden Temperaturspitzen im Aufstellraum geglättet und die Wärmeabgabe verlängert.",
+      wrong1: "Speckstein dient ausschließlich als unbrennbare Isolierung, damit der Ofen außen komplett kalt bleibt.",
+      wrong2: "Speichersteine reduzieren den Wirkungsgrad des Ofens um die Hälfte.",
+      pts: 3
+    }
+  ];
+
+  const BERATUNG_SCENARIOS = [
+    {
+      topic: "Einwand: „Ist ein Pelletofen ohne Strom nutzbar?“",
+      fact: "Ein Pelletofen benötigt Strom für Förderschnecke, Abgasgebläse, Steuerung und Zündung; bei Stromausfall lässt er sich über eine Notstrom-USV betreiben – oder man wählt einen Kombi-Ofen (z. B. RIKA PARO/INDUO), der mit Scheitholz auch stromlos heizt.",
+      why: "Wer Versorgungssicherheit bei Stromausfall sucht, findet im Kombi-Ofen die ideale Lösung.",
+      wrong1: "Jeder Pelletofen funktioniert völlig ohne Strom über ein mechanisches Uhrwerk.",
+      wrong2: "Bei Stromausfall explodiert der Pellettank durch Überdruck.",
+      pts: 3, svg: "rika_comb"
+    },
+    {
+      topic: "Einwand: „Wie viel Reinigungsaufwand habe ich bei einem Pelletofen?“",
+      fact: "Im Alltag genügt meist das regelmäßige Aussaugen/Ausleeren der Brennschale und des Aschekastens (je nach Betrieb alle paar Tage bzw. bei Modellen mit automatischer Kipprost-Entaschung noch seltener), ergänzt durch eine jährliche Fachwartung.",
+      why: "Realistische Erwartungen sorgen für hohe Kundenzufriedenheit nach dem Kauf.",
+      wrong1: "Ein Pelletofen muss nach jeder einzelnen Brennstunde komplett zerlegt werden.",
+      wrong2: "Ein Pelletofen erzeugt überhaupt keine Asche und benötigt niemals eine Reinigung.",
+      pts: 3
+    },
+    {
+      topic: "Bedarfsermittlung im Verkaufsgespräch (Checkliste)",
+      fact: "Vor der Ofenempfehlung müssen Wohnfläche, Dämmstandard, Raumaufteilung, Schornsteindaten, Wohnraumlüftung/Dunstabzug sowie das gewünschte Bedienprofil (Komfort vs. Scheitholz-Erlebnis) erfasst werden.",
+      why: "Nur wenn Gerät, Schornstein und Gebäude zusammenpassen, entsteht ein reibungsloses Angebot ohne Nachträge.",
+      wrong1: "Für ein seriöses Angebot genügt allein die Frage nach der Lieblingsfarbe des Kunden.",
+      wrong2: "Ob eine kontrollierte Wohnraumlüftung vorhanden ist, spielt beim Ofenkauf keine Rolle.",
+      pts: 3
+    },
+    {
+      topic: "Übergabe und Einweisung beim Kunden vor Ort",
+      fact: "Bei der Inbetriebnahme wird der Kunde in Anheizvorgang, Brennstoffqualität, Luftregelung/Display, Reinigungsintervalle und die Abnahme durch den Bezirksschornsteinfeger eingewiesen.",
+      why: "Eine strukturierte Übergabe verhindert Bedienfehler in den ersten Heizwochen und reduziert Reklamationen.",
+      wrong1: "Die Erstinbetriebnahme darf erst erfolgen, nachdem der Kunde alle Typenschilder entfernt hat.",
+      wrong2: "Der Kunde darf den Ofen schon Wochen vor der Schornsteinfeger-Abnahme im Dauerbetrieb nutzen.",
+      pts: 4
+    }
+  ];
+
+  const NORMEN_SCENARIOS = [
+    {
+      topic: "Rolle des Bezirksschornsteinfegers vor und nach der Montage",
+      fact: "Vor der Errichtung ist die geplante Feuerstätte mit dem bevollmächtigten Bezirksschornsteinfeger abzustimmen; vor der regulären Inbetriebnahme muss die sichere Benutzbarkeit bescheinigt werden.",
+      why: "Die Abstimmung im Vorfeld verhindert teure Umbauten an Schornstein oder Verbrennungsluftführung.",
+      wrong1: "Der Schornsteinfeger wird erst 5 Jahre nach dem Einbau erstmals informiert.",
+      wrong2: "Bei Pelletöfen unter 10 kW entfällt die Abnahme durch den Schornsteinfeger gesetzlich.",
+      pts: 5
+    },
+    {
+      topic: "Leistungserklärung (DoP) und CE-Kennzeichnung",
+      fact: "Jede serienmäßig hergestellte Feuerstätte muss eine CE-Kennzeichnung und Leistungserklärung (nach DIN EN 13240 / 16510 bzw. DIN EN 14785) mit geprüften Werten für Leistung, Wirkungsgrad, Emissionen und Mindestabstände besitzen.",
+      why: "Ohne gültige Leistungserklärung und Emissionsnachweis nach 1. BImSchV ist kein legaler Betrieb zulässig.",
+      wrong1: "Die CE-Kennzeichnung bestätigt nur, dass der Ofen in Europa transportiert werden darf.",
+      wrong2: "Auf dem Typenschild stehen ausschließlich die Telefonnummern des Vertriebs.",
+      pts: 4
+    },
+    {
+      topic: "TR OL (Technische Regeln Ofen- und Luftheizungsbau)",
+      fact: "Die TR OL bildet das zentrale Fachregelwerk für Planung, Berechnung, Konstruktion und Brandschutz im handwerklichen Kachelofen- und Luftheizungsbau.",
+      why: "Sie definiert anerkannte Regeln der Technik für Wärmedämmung, Zugberechnung und Bauteilabstände.",
+      wrong1: "Die TR OL regelt ausschließlich die Straßenverkehrszulassung von Lieferwagen.",
+      wrong2: "Die TR OL verbietet den Einsatz von Schamotte im gesamten Ofenbau.",
+      pts: 4
+    },
+    {
+      topic: "CO-Warnmelder und Raumluftqualität",
+      fact: "Zusätzlich zur fachgerechten Abgas- und Verbrennungsluftführung erhöht ein geprüfter Kohlenmonoxid-Melder (nach EN 50291) im Aufstellraum die Sicherheit der Bewohner.",
+      why: "Kohlenmonoxid (CO) ist farb-, geruch- und geschmacklos und kann bei Störungen des Abzugs unbemerkt austreten.",
+      wrong1: "Kohlenmonoxid riecht stark nach frischem Harz und wird daher immer sofort bemerkt.",
+      wrong2: "Ein normaler optischer Rauchmelder ersetzt vollständig einen CO-Warnmelder.",
+      pts: 4
+    }
+  ];
+
+  function buildAllQuestions() {
+    const all = [];
+    let idCounter = 1;
+
+    function pushQuestion(obj) {
+      all.push({
+        id: idCounter++,
+        cat: obj.cat,
+        pts: obj.pts || 3,
+        svg: obj.svg || null,
+        q: obj.q,
+        opts: obj.opts,
+        ans: obj.ans,
+        exp: obj.exp
+      });
+    }
+
+    // 1. Zuerst alle handgeschriebenen Kernfragen aufnehmen
+    CORE_QUESTIONS.forEach(pushQuestion);
+
+    // Helper zum Auffüllen jeder Kategorie auf exakte Zielanzahl
+    function fillCategory(catId, targetTotal, generatorFn) {
+      let current = all.filter(x => x.cat === catId).length;
+      let idx = 0;
+      while (current < targetTotal) {
+        const qObj = generatorFn(idx, current + 1);
+        qObj.cat = catId;
+        pushQuestion(qObj);
+        current++;
+        idx++;
+      }
+    }
+
+    // KATEGORIE 1: EINBAU & MONTAGE (550 Fragen)
+    const pipeLengths = ["1,0 m", "1,2 m", "1,5 m", "0,8 m", "1,4 m"];
+    const roomContexts = [
+      "im Wohnzimmer mit Parkettboden",
+      "im Neubau mit kontrollierter Wohnraumlüftung",
+      "in einem Altbau mit bestehendem Keramikschornstein",
+      "vor einer Holzständer-Leichtbauwand",
+      "in einer offenen Wohnküche mit Ablufthaube",
+      "im Erdgeschoss mit unbeheiztem Keller darunter",
+      "bei seitlichem Rauchrohrabgang",
+      "bei hinterem Rauchrohrabgang",
+      "in Kombination mit einer Funkenschutzplatte aus ESG-Glas",
+      "bei raumluftunabhängigem Betrieb (RLU)"
+    ];
+
+    fillCategory("einbau", 550, (i) => {
+      const sc = EINBAU_SCENARIOS[i % EINBAU_SCENARIOS.length];
+      const ctx = roomContexts[Math.floor(i / EINBAU_SCENARIOS.length) % roomContexts.length];
+      const variant = i % 3;
+
+      if (variant === 0) {
+        return {
+          pts: sc.pts,
+          svg: sc.svg || null,
+          q: `Montagepraxis (${sc.topic}) – Situation: Aufstellung ${ctx}. Welche fachliche Vorgabe ist richtig?`,
+          opts: [
+            sc.fact,
+            sc.wrong1,
+            sc.wrong2,
+            "Die Vorgaben der Montageanleitung und des Bezirksschornsteinfegers können bei Zeitdruck ignoriert werden."
+          ],
+          ans: [0],
+          exp: `${sc.fact} ${sc.why}`
+        };
+      } else if (variant === 1) {
+        const len = pipeLengths[i % pipeLengths.length];
+        return {
+          pts: 4,
+          svg: sc.svg || "flue",
+          q: `Einbaukontrolle (${ctx}): Worauf müssen Sie bei „${sc.topic}“ (z. B. bei einer waagerechten Teilstrecke von ${len}) besonders achten?`,
+          opts: [
+            sc.fact,
+            `Fachgerechte Umsetzung stellt sicher: ${sc.why}`,
+            sc.wrong1,
+            sc.wrong2
+          ],
+          ans: [0, 1],
+          exp: `${sc.fact} ${sc.why}`
+        };
+      } else {
+        return {
+          pts: sc.pts,
+          svg: sc.svg || null,
+          q: `Fehleranalyse auf der Baustelle (${ctx}): Welche Aussage zum Thema „${sc.topic}“ ist FALSCH und muss bei der Montage vermieden werden?`,
+          opts: [
+            sc.wrong1,
+            sc.fact,
+            `Begründung aus der Praxis: ${sc.why}`,
+            "Vor Inbetriebnahme werden alle Verbindungen auf Dichtheit und festen Sitz kontrolliert."
+          ],
+          ans: [0],
+          exp: `Falsch ist: „${sc.wrong1}“ Richtig gilt: ${sc.fact}`
+        };
+      }
+    });
+
+    // KATEGORIE 2: VERKAUF & BERATUNG RIKA (500 Fragen)
+    const rikaCustomerNeeds = [
+      "legt höchsten Wert auf einen flüsterleisen Betrieb im Wohnzimmer ohne störendes Lüftergeräusch",
+      "möchte den Ofen bequem per Smartphone-App von unterwegs vorheizen",
+      "sucht einen Ofen, der sowohl Scheitholz-Atmosphäre als auch automatischen Pelletkomfort bietet",
+      "möchte mit einem einzigen Ofen auch den angrenzenden Flur oder ein Nebenzimmer mitbeheizen",
+      "hat einen schmalen Aufstellplatz mit geringer Bautiefe",
+      "wünscht sich möglichst seltene Nachfüllintervalle dank großem Pelletbehälter",
+      "baut ein dichtes Niedrigenergiehaus und benötigt einen raumluftunabhängigen (RLU) Ofen",
+      "möchte beim Scheitholzfeuer nicht ständig den richtigen Nachlegezeitpunkt verpassen",
+      "legt Wert auf eine hochwertige Naturstein- oder Keramikverkleidung als Wärmespeicher",
+      "möchte seinen Pelletofen per Sprachbefehl im Smart Home steuern"
+    ];
+
+    fillCategory("rika", 500, (i) => {
+      const m = RIKA_MODELS[i % RIKA_MODELS.length];
+      const need = rikaCustomerNeeds[Math.floor(i / RIKA_MODELS.length) % rikaCustomerNeeds.length];
+      const variant = i % 3;
+
+      if (variant === 0) {
+        return {
+          pts: 4,
+          svg: "rika_comb",
+          q: `RIKA Produktberatung: Ein Kunde ${need}. Welche Eigenschaften des Modells ${m.name} (${m.type}) können Sie im Gespräch gezielt hervorheben?`,
+          opts: [
+            `Der ${m.name} ist ein ${m.type} und bietet ${m.feature}.`,
+            "Durch die durchdachte Luft- und Wärmeverteilung sorgt RIKA für hohen Wohnkomfort und saubere Verbrennung.",
+            `Der ${m.name} arbeitet mit einem offenen Kohlefeuer ohne Abgasanschluss.`,
+            `Beim ${m.name} muss alle 20 Minuten von Hand ein 50-kg-Sack nachgeschüttet werden.`
+          ],
+          ans: [0, 1],
+          exp: `${m.name}: ${m.type} – ${m.feature}.`
+        };
+      } else if (variant === 1) {
+        return {
+          pts: 3,
+          svg: "rika_comb",
+          q: `RIKA Sortimentswissen: Welcher Bauart und Ausstattung lässt sich der ${m.name} korrekt zuordnen?`,
+          opts: [
+            `Bauart: ${m.type}.`,
+            `Besonderheit: ${m.feature}.`,
+            "Bauart: Reiner Industriekessel für Schweröl ohne Sichtfenster.",
+            "Besonderheit: Betrieb ausschließlich mit ungetrockneten Hackschnitzeln aus dem Wald."
+          ],
+          ans: [0, 1],
+          exp: `Der ${m.name} gehört zu RIKA (${m.type}) und zeichnet sich durch ${m.feature} aus.`
+        };
+      } else {
+        return {
+          pts: 4,
+          svg: "rika_comb",
+          q: `Verkaufsargumentation RIKA (${m.name}): Welcher Kundennutzen ergibt sich direkt aus dem Merkmal „${m.feature}“?`,
+          opts: [
+            `Der Kunde profitiert bei diesem ${m.type} von spürbar höherem Bedien- und Wohnkomfort im Alltag.`,
+            "Geringere Geräuschkulisse, bedarfsgerechte Wärmeabgabe und moderne Steuerungsmöglichkeiten erhöhen die Zufriedenheit im Wohnraum.",
+            "Der Kunde benötigt dadurch weder einen Schornsteinfeger noch eine Wartung des Geräts.",
+            "Der Ofen darf ohne Sicherheitsabstände direkt in einen Einbauschrank aus Sperrholz gestellt werden."
+          ],
+          ans: [0, 1],
+          exp: `RIKA verbindet beim ${m.name} (${m.type}) hohe Verarbeitungsqualität mit praxisnahem Wohnkomfort (${m.feature}).`
+        };
+      }
+    });
+
+    // KATEGORIE 3: OFENTECHNIK & BAUARTEN (400 Fragen)
+    const techContexts = [
+      "bei Nennwärmeleistung",
+      "im modulierten Teillastbetrieb",
+      "während der Anheizphase",
+      "in der Hauptabbrandphase",
+      "bei Speicherbetrieb mit Schamotte oder Speckstein",
+      "im Vergleich zwischen Grundofen, Warmluftofen und Pelletofen",
+      "bei wasserführenden Hydro-Anlagen mit Pufferspeicher",
+      "im Hinblick auf Abgastemperatur und Wirkungsgrad"
+    ];
+
+    fillCategory("technik", 400, (i) => {
+      const sc = TECHNIK_SCENARIOS[i % TECHNIK_SCENARIOS.length];
+      const ctx = techContexts[Math.floor(i / TECHNIK_SCENARIOS.length) % techContexts.length];
+      const variant = i % 2;
+      if (variant === 0) {
+        return {
+          pts: sc.pts,
+          svg: sc.svg || null,
+          q: `Ofentechnik (${sc.topic}) – Betrachtung ${ctx}: Welche Aussage trifft technisch zu?`,
+          opts: [
+            sc.fact,
+            sc.wrong1,
+            sc.wrong2,
+            "Der Verbrennungsprozess läuft ohne Sauerstoffzufuhr ab, sobald die Scheibe geschlossen ist."
+          ],
+          ans: [0],
+          exp: `${sc.fact} ${sc.why}`
+        };
+      } else {
+        return {
+          pts: sc.pts,
+          svg: sc.svg || null,
+          q: `Technisches Detailwissen (${ctx}): Welche beiden Aussagen zu „${sc.topic}“ sind korrekt?`,
+          opts: [
+            sc.fact,
+            sc.why,
+            sc.wrong1,
+            sc.wrong2
+          ],
+          ans: [0, 1],
+          exp: `${sc.fact} ${sc.why}`
+        };
+      }
+    });
+
+    // KATEGORIE 4: KUNDENBERATUNG, HEIZLAST & ABSCHLUSS (300 Fragen)
+    const roomSizes = [
+      { sqm: 25, wPerSqm: 45, type: "gut gedämmter Neubau", kw: "ca. 2,5–3,5 kW" },
+      { sqm: 40, wPerSqm: 50, type: "moderner KfW-Neubau", kw: "ca. 3–4 kW" },
+      { sqm: 55, wPerSqm: 65, type: "teilsaniertes Einfamilienhaus", kw: "ca. 4–5 kW" },
+      { sqm: 70, wPerSqm: 85, type: "offener Wohn-/Essbereich im Bestand", kw: "ca. 6–7 kW" },
+      { sqm: 90, wPerSqm: 100, type: "unsanierter Altbau", kw: "ca. 8–9 kW" }
+    ];
+
+    fillCategory("beratung", 300, (i) => {
+      if (i % 2 === 0) {
+        const r = roomSizes[i % roomSizes.length];
+        return {
+          pts: 3,
+          q: `Heizlast-Abschätzung im Beratungsgespräch (Variante ${Math.floor(i / 2) + 1}): Ein Kunde möchte einen ${r.sqm} m² großen Wohnbereich (${r.type}, Richtwert ca. ${r.wPerSqm} W/m²) beheizen. Welche Empfehlung ist fachlich sinnvoll?`,
+          opts: [
+            `Ein Gerät im Leistungsbereich von ${r.kw} (bei Pelletofen idealerweise mit guter Teillast-Modulation) passt passgenau zum Wärmebedarf.`,
+            "Eine bedarfsgerechte Dimensionierung verhindert Überhitzung des Wohnraums und unsauberen Schwelbrand.",
+            "Ein 14-kW-Kaminofen ohne Speicher ist ideal, weil man ihn dauerhaft mit geschlossener Luftklappe drosselt.",
+            "Die Raumgröße spielt für die Ofenauswahl überhaupt keine Rolle."
+          ],
+          ans: [0, 1],
+          exp: `${r.sqm} m² × ${r.wPerSqm} W/m² ergeben rund ${(r.sqm * r.wPerSqm / 1000).toFixed(1)} kW Heizlast – daher ist ein Ofen mit ${r.kw} optimal.`
+        };
+      } else {
+        const sc = BERATUNG_SCENARIOS[i % BERATUNG_SCENARIOS.length];
+        return {
+          pts: sc.pts,
+          svg: sc.svg || null,
+          q: `Beratungspraxis (${sc.topic}) – Fall ${Math.floor(i / 2) + 1}: Wie gehen Sie professionell vor?`,
+          opts: [
+            sc.fact,
+            sc.wrong1,
+            sc.wrong2,
+            "Sie weichen der Frage aus und versprechen pauschal, dass keinerlei Vorschriften zu beachten sind."
+          ],
+          ans: [0],
+          exp: `${sc.fact} ${sc.why}`
+        };
+      }
+    });
+
+    // KATEGORIE 5: NORMEN, SCHORNSTEIN & SICHERHEIT (250 Fragen)
+    const normContexts = [
+      "bei Neuerrichtung eines Pelletofens",
+      "bei Austausch eines alten Kaminofens",
+      "bei Sanierung eines bestehenden Hausschornsteins",
+      "bei Abnahme durch den bevollmächtigten Bezirksschornsteinfeger",
+      "bei Planung eines handwerklichen Kachelofens"
+    ];
+
+    fillCategory("normen", 250, (i) => {
+      const sc = NORMEN_SCENARIOS[i % NORMEN_SCENARIOS.length];
+      const ctx = normContexts[Math.floor(i / NORMEN_SCENARIOS.length) % normContexts.length];
+      return {
+        pts: sc.pts,
+        svg: sc.svg || null,
+        q: `Normen & Sicherheit (${sc.topic}) – Anwendung ${ctx} (Fall ${i + 1}): Welche Regelung gilt?`,
+        opts: [
+          sc.fact,
+          sc.wrong1,
+          sc.wrong2,
+          "Normen und Abnahmepflichten gelten nur für gewerbliche Großbäckereien."
+        ],
+        ans: [0],
+        exp: `${sc.fact} ${sc.why}`
+      };
+    });
+
+    return all;
+  }
+
+  const QUESTIONS = buildAllQuestions();
+  const QUESTION_MAP = new Map(QUESTIONS.map(q => [q.id, q]));
+
+  let state = loadState();
+  let view = {
+    screen: "home", // home | practice | exam | examResult
+    catId: "all",
+    filter: "all", // all | unseen | wrong | bookmarked | svg
+    search: "",
+    qIndex: 0,
+    selectedOpts: [],
+    submitted: false,
+    exam: null
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          answered: parsed.answered || {}, // { [id]: true (correct) | false (wrong) }
+          bookmarks: parsed.bookmarks || {}, // { [id]: true }
+          exams: parsed.exams || []
+        };
+      }
+    } catch (e) {}
+    return { answered: {}, bookmarks: {}, exams: [] };
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function getFilteredQuestions() {
+    const term = view.search.trim().toLowerCase();
+    return QUESTIONS.filter(q => {
+      if (view.catId !== "all" && q.cat !== view.catId) return false;
+      const st = state.answered[q.id];
+      if (view.filter === "unseen" && st !== undefined) return false;
+      if (view.filter === "wrong" && st !== false) return false;
+      if (view.filter === "bookmarked" && !state.bookmarks[q.id]) return false;
+      if (view.filter === "svg" && !q.svg) return false;
+      if (term) {
+        if (term.startsWith("#")) {
+          const num = parseInt(term.slice(1), 10);
+          if (!isNaN(num)) return q.id === num;
+        }
+        const hay = `${q.id} ${q.q} ${q.opts.join(" ")} ${q.exp}`.toLowerCase();
+        if (!hay.includes(term)) return false;
+      }
+      return true;
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function arraysEqual(a, b) {
+    if (a.length !== b.length) return false;
+    const sa = [...a].sort((x, y) => x - y);
+    const sb = [...b].sort((x, y) => x - y);
+    return sa.every((v, idx) => v === sb[idx]);
+  }
+
+  function render() {
+    const root = document.getElementById("appRoot");
+    const bottom = document.getElementById("bottomNav");
+
+    if (view.screen === "home") {
+      bottom.style.display = "none";
+      renderHome(root);
+    } else if (view.screen === "practice") {
+      bottom.style.display = "block";
+      renderPractice(root, bottom);
+    } else if (view.screen === "exam") {
+      bottom.style.display = "block";
+      renderExam(root, bottom);
+    } else if (view.screen === "examResult") {
+      bottom.style.display = "none";
+      renderExamResult(root);
+    }
+  }
+
+  function renderHome(root) {
+    const total = QUESTIONS.length;
+    const answeredIds = Object.keys(state.answered);
+    const correctCount = answeredIds.filter(id => state.answered[id] === true).length;
+    const wrongCount = answeredIds.filter(id => state.answered[id] === false).length;
+    const pct = Math.round((correctCount / total) * 100);
+
+    let catsHtml = CATEGORIES.map(cat => {
+      const catQs = QUESTIONS.filter(q => q.cat === cat.id);
+      const catOk = catQs.filter(q => state.answered[q.id] === true).length;
+      const catPct = Math.round((catOk / catQs.length) * 100);
+      const isRika = cat.id === "rika";
+      return `
+        <div class="cat-card" data-action="openCat" data-cat="${cat.id}">
+          <div class="cat-head">
+            <div style="display:flex;gap:11px;align-items:flex-start;">
+              <div class="cat-icon">${cat.icon}</div>
+              <div>
+                <div class="cat-title">${escapeHtml(cat.title)}</div>
+                <p class="cat-sub">${escapeHtml(cat.subtitle)}</p>
+              </div>
+            </div>
+            <span class="pill ${isRika ? "pill-rika" : ""}">${catOk}/${catQs.length}</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${catPct}%"></div></div>
+        </div>
+      `;
+    }).join("");
+
+    const lastExam = state.exams[0];
+    const lastExamHtml = lastExam
+      ? `<div style="font-size:12px;color:var(--muted);margin-top:8px;">Letzte Prüfung: <strong>${lastExam.passed ? "Bestanden ✅" : "Nicht bestanden ❌"}</strong> (${lastExam.errorPts} Fehlerpunkte, ${lastExam.date})</div>`
+      : "";
+
+    root.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:16px;">Dein Lernstand (2.000 Fragen)</strong>
+          <span class="pill">${pct} % gemeistert</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="hero-stats">
+          <div class="stat-box"><div class="stat-val">${total}</div><div class="stat-lbl">Fragen gesamt</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:var(--success);">${correctCount}</div><div class="stat-lbl">Richtig gelöst</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:var(--danger);">${wrongCount}</div><div class="stat-lbl">Fehlerfragen</div></div>
+        </div>
+        ${lastExamHtml}
+      </div>
+
+      <div class="cta-grid">
+        <button class="btn btn-primary" data-action="startAll">📚 Alle 2.000 Fragen</button>
+        <button class="btn btn-dark" data-action="startExam">🎓 Prüfung starten</button>
+        <button class="btn btn-outline" data-action="startWrong">❌ Fehler (${wrongCount})</button>
+        <button class="btn btn-outline" data-action="startSvg">📐 Mit Zeichnung</button>
+      </div>
+
+      <div style="font-weight:800;font-size:13px;color:var(--muted);margin:6px 2px 8px;text-transform:uppercase;letter-spacing:0.04em;">
+        Fachgebiete nach Schwerpunkt
+      </div>
+      ${catsHtml}
+
+      <div class="card" style="text-align:center;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+          Prüfungsmodus wie in der Führerschein-App: 20 Fragen aus allen Gebieten, 15 Min. Zeit, max. 10 Fehlerpunkte (und max. eine falsche 5-Punkte-Sicherheitsfrage).
+        </div>
+        <button class="btn btn-sm btn-outline" data-action="resetProgress">Lernstand zurücksetzen</button>
+      </div>
+    `;
+  }
+
+  function renderPractice(root, bottom) {
+    const list = getFilteredQuestions();
+    if (view.qIndex >= list.length) view.qIndex = Math.max(0, list.length - 1);
+    const q = list[view.qIndex];
+
+    const catObj = CATEGORIES.find(c => c.id === view.catId);
+    const headerTitle = catObj ? catObj.title : "Alle Fachgebiete (2.000 Fragen)";
+
+    const filters = [
+      { id: "all", label: "Alle" },
+      { id: "unseen", label: "Ungelernt" },
+      { id: "wrong", label: "Falsch" },
+      { id: "bookmarked", label: "⭐ Gemerkt" },
+      { id: "svg", label: "📐 Bilder" }
+    ];
+
+    const chipsHtml = filters.map(f =>
+      `<button class="chip ${view.filter === f.id ? "active" : ""}" data-action="setFilter" data-filter="${f.id}">${f.label}</button>`
+    ).join("");
+
+    let bodyHtml = "";
+    if (!q) {
+      bodyHtml = `
+        <div class="card" style="text-align:center;padding:28px 16px;">
+          <div style="font-size:28px;margin-bottom:6px;">🔎</div>
+          <strong>Keine Fragen für diesen Filter gefunden</strong>
+          <p style="font-size:13px;color:var(--muted);">Setze den Suchbegriff oder Statusfilter zurück, um weiterzulernen.</p>
+          <button class="btn btn-primary btn-sm" data-action="clearFilters">Filter zurücksetzen</button>
+        </div>
+      `;
+      bottom.innerHTML = `<div class="bottom-inner"><button class="btn btn-outline btn-full" data-action="goHome">← Zurück zum Menü</button></div>`;
+    } else {
+      const isBookmarked = !!state.bookmarks[q.id];
+      const qCat = CATEGORIES.find(c => c.id === q.cat);
+      const isMulti = q.ans.length > 1;
+      const svgBlock = q.svg && SVGS[q.svg]
+        ? `<div class="svg-box" data-action="zoomSvg" data-svg="${q.svg}">
+            ${SVGS[q.svg].svg}
+            <div class="svg-cap">🔍 Tippen zum Vergrößern: ${escapeHtml(SVGS[q.svg].title)}</div>
+          </div>`
+        : "";
+
+      const optsHtml = q.opts.map((optText, idx) => {
+        const sel = view.selectedOpts.includes(idx);
+        const isRight = q.ans.includes(idx);
+        let cls = "option-item";
+        let mark = sel ? "✓" : "";
+        if (!view.submitted) {
+          if (sel) cls += " selected";
+        } else {
+          if (isRight) {
+            cls += " correct";
+            mark = "✓";
+          } else if (sel && !isRight) {
+            cls += " wrong";
+            mark = "✕";
+          }
+        }
+        return `
+          <button class="${cls}" data-action="toggleOpt" data-idx="${idx}" ${view.submitted ? "disabled" : ""}>
+            <span class="opt-box">${mark}</span>
+            <span>${escapeHtml(optText)}</span>
+          </button>
+        `;
+      }).join("");
+
+      let feedbackHtml = "";
+      if (view.submitted) {
+        const ok = arraysEqual(view.selectedOpts, q.ans);
+        feedbackHtml = `
+          <div class="feedback-box ${ok ? "feedback-ok" : "feedback-err"}">
+            <strong>${ok ? "✅ Richtig beantwortet!" : "❌ Nicht ganz richtig."}</strong>
+            <div style="margin-top:5px;">${escapeHtml(q.exp)}</div>
+          </div>
+        `;
+      }
+
+      bodyHtml = `
+        <div class="card">
+          <div class="q-meta">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span class="pill">Frage #${q.id} (${view.qIndex + 1} / ${list.length})</span>
+              <span class="pill pill-pts">${q.pts} Fehlerpunkte</span>
+            </div>
+            <button class="btn btn-sm btn-outline" data-action="toggleBookmark" data-id="${q.id}">
+              ${isBookmarked ? "⭐ Gemerkt" : "☆ Merken"}
+            </button>
+          </div>
+          <div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:6px;">
+            ${qCat ? escapeHtml(qCat.title) : ""}
+          </div>
+          <div class="q-text">${escapeHtml(q.q)}</div>
+          <div class="q-hint">${isMulti ? "Mehrfachauswahl möglich – alle zutreffenden Antworten wählen" : "Eine Antwort ist richtig"}</div>
+          ${svgBlock}
+          <div class="option-list">${optsHtml}</div>
+          ${feedbackHtml}
+        </div>
+      `;
+
+      bottom.innerHTML = `
+        <div class="bottom-inner">
+          <button class="btn btn-outline btn-sm" data-action="prevQ" ${view.qIndex === 0 ? "disabled" : ""}>◀ Zurück</button>
+          ${!view.submitted
+            ? `<button class="btn btn-primary" style="flex:1;" data-action="checkQ" ${view.selectedOpts.length === 0 ? "disabled" : ""}>Antwort prüfen</button>`
+            : `<button class="btn btn-success" style="flex:1;" data-action="nextQ">${view.qIndex + 1 < list.length ? "Nächste Frage ▶" : "Fertig ✓"}</button>`
+          }
+          <button class="btn btn-outline btn-sm" data-action="nextQ" ${view.qIndex + 1 >= list.length ? "disabled" : ""}>Weiter ▶</button>
+        </div>
+      `;
+    }
+
+    root.innerHTML = `
+      <div class="filter-bar">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:13px;">${escapeHtml(headerTitle)}</strong>
+          <button class="btn btn-sm btn-outline" data-action="jumpPrompt"># Sprung</button>
+        </div>
+        <div class="search-row">
+          <input class="input" id="searchInput" type="search" placeholder="Suche z. B. RIKA, DOMO, 1,5 m, BImSchV oder #551 …" value="${escapeHtml(view.search)}" />
+        </div>
+        <div class="chip-row">${chipsHtml}</div>
+      </div>
+      ${bodyHtml}
+    `;
+
+    const inp = document.getElementById("searchInput");
+    if (inp) {
+      inp.addEventListener("input", (e) => {
+        view.search = e.target.value;
+        view.qIndex = 0;
+        view.selectedOpts = [];
+        view.submitted = false;
+        render();
+        const fresh = document.getElementById("searchInput");
+        if (fresh) {
+          fresh.focus();
+          fresh.setSelectionRange(fresh.value.length, fresh.value.length);
+        }
+      });
+    }
+  }
+
+  function startExam() {
+    // 20 Fragen proportional aus den 5 Fachgebieten ziehen
+    const distribution = { einbau: 6, rika: 5, technik: 4, beratung: 3, normen: 2 };
+    const picked = [];
+    Object.keys(distribution).forEach(catId => {
+      const pool = QUESTIONS.filter(q => q.cat === catId);
+      const copy = [...pool];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      picked.push(...copy.slice(0, distribution[catId]));
+    });
+
+    view.screen = "exam";
+    view.exam = {
+      questions: picked,
+      index: 0,
+      answers: {}, // { [idx]: [selectedIndices] }
+      startedAt: Date.now(),
+      durationSec: 15 * 60
+    };
+    render();
+  }
+
+  function renderExam(root, bottom) {
+    const ex = view.exam;
+    const elapsed = Math.floor((Date.now() - ex.startedAt) / 1000);
+    const left = Math.max(0, ex.durationSec - elapsed);
+    const mins = String(Math.floor(left / 60)).padStart(2, "0");
+    const secs = String(left % 60).padStart(2, "0");
+
+    const q = ex.questions[ex.index];
+    const selList = ex.answers[ex.index] || [];
+
+    const dotsHtml = ex.questions.map((_, i) => {
+      const hasAns = (ex.answers[i] || []).length > 0;
+      return `<button class="edot ${hasAns ? "answered" : ""} ${i === ex.index ? "active" : ""}" data-action="examJump" data-idx="${i}">${i + 1}</button>`;
+    }).join("");
+
+    const svgBlock = q.svg && SVGS[q.svg]
+      ? `<div class="svg-box" data-action="zoomSvg" data-svg="${q.svg}">
+          ${SVGS[q.svg].svg}
+          <div class="svg-cap">🔍 Tippen zum Vergrößern: ${escapeHtml(SVGS[q.svg].title)}</div>
+        </div>`
+      : "";
+
+    const optsHtml = q.opts.map((optText, idx) => {
+      const sel = selList.includes(idx);
+      return `
+        <button class="option-item ${sel ? "selected" : ""}" data-action="examToggleOpt" data-idx="${idx}">
+          <span class="opt-box">${sel ? "✓" : ""}</span>
+          <span>${escapeHtml(optText)}</span>
+        </button>
+      `;
+    }).join("");
+
+    root.innerHTML = `
+      <div class="card" style="padding:11px 14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong>🎓 Prüfungssimulation (${ex.index + 1}/20)</strong>
+          <span class="pill pill-pts">⏱ ${mins}:${secs}</span>
+        </div>
+        <div class="exam-dots">${dotsHtml}</div>
+      </div>
+
+      <div class="card">
+        <div class="q-meta">
+          <span class="pill">Frage #${q.id}</span>
+          <span class="pill pill-pts">${q.pts} Fehlerpunkte</span>
+        </div>
+        <div class="q-text">${escapeHtml(q.q)}</div>
+        <div class="q-hint">${q.ans.length > 1 ? "Mehrfachauswahl möglich" : "Eine Antwort ist richtig"}</div>
+        ${svgBlock}
+        <div class="option-list">${optsHtml}</div>
+      </div>
+    `;
+
+    bottom.innerHTML = `
+      <div class="bottom-inner">
+        <button class="btn btn-outline btn-sm" data-action="examPrev" ${ex.index === 0 ? "disabled" : ""}>◀ Zurück</button>
+        ${ex.index + 1 < ex.questions.length
+          ? `<button class="btn btn-primary" style="flex:1;" data-action="examNext">Nächste Frage ▶</button>`
+          : `<button class="btn btn-success" style="flex:1;" data-action="finishExam">Prüfung abgeben ✓</button>`
+        }
+        <button class="btn btn-outline btn-sm" data-action="finishExam">Abgeben</button>
+      </div>
+    `;
+  }
+
+  function finishExam() {
+    const ex = view.exam;
+    let errorPts = 0;
+    let fivePtWrong = 0;
+    const details = ex.questions.map((q, i) => {
+      const userAns = ex.answers[i] || [];
+      const ok = arraysEqual(userAns, q.ans);
+      state.answered[q.id] = ok;
+      if (!ok) {
+        errorPts += q.pts;
+        if (q.pts === 5) fivePtWrong++;
+      }
+      return { q, userAns, ok };
+    });
+
+    const passed = errorPts <= 10 && fivePtWrong < 2;
+    const summary = {
+      passed,
+      errorPts,
+      fivePtWrong,
+      date: new Date().toLocaleDateString("de-DE"),
+      details
+    };
+
+    state.exams.unshift({
+      passed,
+      errorPts,
+      date: summary.date
+    });
+    if (state.exams.length > 20) state.exams.length = 20;
+    saveState();
+
+    view.examResult = summary;
+    view.screen = "examResult";
+    render();
+  }
+
+  function renderExamResult(root) {
+    const res = view.examResult;
+    const wrongItems = res.details.filter(d => !d.ok);
+
+    const reviewHtml = wrongItems.length === 0
+      ? `<div class="card" style="text-align:center;">🎉 Alle 20 Prüfungsfragen fehlerfrei beantwortet!</div>`
+      : wrongItems.map(item => `
+        <div class="card">
+          <div class="q-meta">
+            <span class="pill">Frage #${item.q.id}</span>
+            <span class="pill pill-pts">-${item.q.pts} Fehlerpunkte</span>
+          </div>
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px;">${escapeHtml(item.q.q)}</div>
+          <div style="font-size:13px;color:var(--success);margin-bottom:4px;">
+            <strong>Richtig:</strong> ${item.q.ans.map(i => escapeHtml(item.q.opts[i])).join(" • ")}
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);">${escapeHtml(item.q.exp)}</div>
+        </div>
+      `).join("");
+
+    root.innerHTML = `
+      <div class="card" style="text-align:center;border-width:2px;border-color:${res.passed ? "var(--success)" : "var(--danger)"};">
+        <div style="font-size:38px;margin-bottom:4px;">${res.passed ? "🏆" : "📋"}</div>
+        <h2 style="margin:0 0 6px;font-size:20px;color:${res.passed ? "var(--success)" : "var(--danger)"};">
+          ${res.passed ? "Prüfung bestanden!" : "Prüfung nicht bestanden"}
+        </h2>
+        <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">
+          Ergebnis: <strong>${res.errorPts} Fehlerpunkte</strong> (erlaubt: max. 10 Fehlerpunkte und max. eine falsche 5-Punkte-Frage).
+        </p>
+        <div class="cta-grid" style="margin-bottom:0;">
+          <button class="btn btn-primary" data-action="startExam">Neue Prüfung</button>
+          <button class="btn btn-outline" data-action="goHome">Zum Hauptmenü</button>
+        </div>
+      </div>
+
+      <div style="font-weight:800;font-size:13px;color:var(--muted);margin:10px 2px 8px;text-transform:uppercase;">
+        Auswertung der Fehlerfragen (${wrongItems.length})
+      </div>
+      ${reviewHtml}
+    `;
+  }
+
+  /* Global Event Delegation */
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-action]");
+    if (!el) return;
+    const act = el.getAttribute("data-action");
+
+    if (act === "goHome") {
+      view.screen = "home";
+      render();
+    } else if (act === "openCat") {
+      view.screen = "practice";
+      view.catId = el.getAttribute("data-cat");
+      view.filter = "all";
+      view.search = "";
+      view.qIndex = 0;
+      view.selectedOpts = [];
+      view.submitted = false;
+      render();
+    } else if (act === "startAll") {
+      view.screen = "practice";
+      view.catId = "all";
+      view.filter = "all";
+      view.search = "";
+      view.qIndex = 0;
+      view.selectedOpts = [];
+      view.submitted = false;
+      render();
+    } else if (act === "startWrong") {
+      view.screen = "practice";
+      view.catId = "all";
+      view.filter = "wrong";
+      view.search = "";
+      view.qIndex = 0;
+      view.selectedOpts = [];
+      view.submitted = false;
+      render();
+    } else if (act === "startSvg") {
+      view.screen = "practice";
+      view.catId = "all";
+      view.filter = "svg";
+      view.search = "";
+      view.qIndex = 0;
+      view.selectedOpts = [];
+      view.submitted = false;
+      render();
+    } else if (act === "startExam") {
+      startExam();
+    } else if (act === "setFilter") {
+      view.filter = el.getAttribute("data-filter");
+      view.qIndex = 0;
+      view.selectedOpts = [];
+      view.submitted = false;
+      render();
+    } else if (act === "clearFilters") {
+      view.filter = "all";
+      view.search = "";
+      view.qIndex = 0;
+      view.selectedOpts = [];
+      view.submitted = false;
+      render();
+    } else if (act === "toggleOpt") {
+      if (view.submitted) return;
+      const idx = parseInt(el.getAttribute("data-idx"), 10);
+      const list = getFilteredQuestions();
+      const q = list[view.qIndex];
+      if (!q) return;
+      if (q.ans.length === 1) {
+        view.selectedOpts = [idx];
+      } else {
+        if (view.selectedOpts.includes(idx)) {
+          view.selectedOpts = view.selectedOpts.filter(x => x !== idx);
+        } else {
+          view.selectedOpts.push(idx);
+        }
+      }
+      render();
+    } else if (act === "checkQ") {
+      const list = getFilteredQuestions();
+      const q = list[view.qIndex];
+      if (!q || view.selectedOpts.length === 0) return;
+      view.submitted = true;
+      state.answered[q.id] = arraysEqual(view.selectedOpts, q.ans);
+      saveState();
+      render();
+    } else if (act === "nextQ") {
+      const list = getFilteredQuestions();
+      if (view.qIndex + 1 < list.length) {
+        view.qIndex++;
+        view.selectedOpts = [];
+        view.submitted = false;
+        render();
+      } else {
+        view.screen = "home";
+        render();
+      }
+    } else if (act === "prevQ") {
+      if (view.qIndex > 0) {
+        view.qIndex--;
+        view.selectedOpts = [];
+        view.submitted = false;
+        render();
+      }
+    } else if (act === "toggleBookmark") {
+      const id = parseInt(el.getAttribute("data-id"), 10);
+      if (state.bookmarks[id]) delete state.bookmarks[id];
+      else state.bookmarks[id] = true;
+      saveState();
+      render();
+    } else if (act === "jumpPrompt") {
+      const list = getFilteredQuestions();
+      const raw = prompt(`Springe zu Listenposition (1 bis ${list.length}) oder Fragen-ID (#1 bis #${QUESTIONS.length}):`);
+      if (!raw) return;
+      const trimmed = raw.trim();
+      if (trimmed.startsWith("#")) {
+        const idNum = parseInt(trimmed.slice(1), 10);
+        const pos = list.findIndex(item => item.id === idNum);
+        if (pos >= 0) {
+          view.qIndex = pos;
+          view.selectedOpts = [];
+          view.submitted = false;
+          render();
+        } else {
+          alert("Diese Fragen-ID ist im aktuellen Filter nicht sichtbar.");
+        }
+      } else {
+        const pos = parseInt(trimmed, 10) - 1;
+        if (!isNaN(pos) && pos >= 0 && pos < list.length) {
+          view.qIndex = pos;
+          view.selectedOpts = [];
+          view.submitted = false;
+          render();
+        }
+      }
+    } else if (act === "zoomSvg") {
+      const key = el.getAttribute("data-svg");
+      if (SVGS[key]) {
+        document.getElementById("modalTitle").textContent = SVGS[key].title;
+        document.getElementById("modalBody").innerHTML = SVGS[key].svg;
+        document.getElementById("svgModal").classList.add("open");
+      }
+    } else if (act === "examToggleOpt") {
+      const idx = parseInt(el.getAttribute("data-idx"), 10);
+      const ex = view.exam;
+      const q = ex.questions[ex.index];
+      const cur = ex.answers[ex.index] || [];
+      if (q.ans.length === 1) {
+        ex.answers[ex.index] = [idx];
+      } else {
+        ex.answers[ex.index] = cur.includes(idx) ? cur.filter(x => x !== idx) : [...cur, idx];
+      }
+      render();
+    } else if (act === "examNext") {
+      if (view.exam.index + 1 < view.exam.questions.length) {
+        view.exam.index++;
+        render();
+      }
+    } else if (act === "examPrev") {
+      if (view.exam.index > 0) {
+        view.exam.index--;
+        render();
+      }
+    } else if (act === "examJump") {
+      view.exam.index = parseInt(el.getAttribute("data-idx"), 10);
+      render();
+    } else if (act === "finishExam") {
+      finishExam();
+    } else if (act === "resetProgress") {
+      if (confirm("Möchtest du deinen gesamten Lernstand und die Prüfungshistorie wirklich zurücksetzen?")) {
+        state = { answered: {}, bookmarks: {}, exams: [] };
+        saveState();
+        render();
+      }
+    }
+  });
+
+  document.getElementById("homeLink").addEventListener("click", () => {
+    view.screen = "home";
+    render();
+  });
+  document.getElementById("btnHome").addEventListener("click", () => {
+    view.screen = "home";
+    render();
+  });
+  document.getElementById("btnExamTop").addEventListener("click", startExam);
+  document.getElementById("closeModal").addEventListener("click", () => {
+    document.getElementById("svgModal").classList.remove("open");
+  });
+  document.getElementById("svgModal").addEventListener("click", (e) => {
+    if (e.target.id === "svgModal") {
+      document.getElementById("svgModal").classList.remove("open");
+    }
+  });
+
+  setInterval(() => {
+    if (view.screen === "exam" && view.exam) {
+      const elapsed = Math.floor((Date.now() - view.exam.startedAt) / 1000);
+      if (elapsed >= view.exam.durationSec) {
+        finishExam();
+      } else {
+        const pill = document.querySelector(".pill-pts");
+        if (pill && pill.textContent.includes("⏱")) {
+          const left = view.exam.durationSec - elapsed;
+          const mins = String(Math.floor(left / 60)).padStart(2, "0");
+          const secs = String(left % 60).padStart(2, "0");
+          pill.textContent = `⏱ ${mins}:${secs}`;
+        }
+      }
+    }
+  }, 1000);
+
+  render();
+})();
+</script>
+</body>
+</html>
